@@ -32,14 +32,6 @@
   text-transform: uppercase;
 }
 
-.brandTextFull {
-  display: inline;
-}
-
-.brandTextShort {
-  display: none;
-}
-
 .navLinkNeon {
   position: relative;
   color: var(--muted);
@@ -234,8 +226,26 @@
 
 @media (max-width: 900px) {
   .navDesktop,
-  .navDesktopPills {
+  .navRight .navDesktopPills {
     display: none;
+  }
+
+  .navbarNeon {
+    z-index: 50;
+  }
+
+  .mobileMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navbar);
+  }
+
+  .mobileMenuOpen {
+    max-height: calc(100dvh - 56px);
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border);
   }
 
   .hamburgerBtn {
@@ -286,17 +296,3 @@
 .langBtn { color: var(--muted); font-weight: 400; padding: 2px 4px; cursor: pointer; background: none; border: none; transition: color 0.15s ease; }
 .langBtn:hover { color: var(--text); }
 .langActive { color: var(--text); font-weight: 700; border-bottom: 2px solid var(--accent); }
-
-@media (max-width: 360px) {
-  .brandText {
-    max-width: 42vw;
-  }
-
-  .brandTextFull {
-    display: none;
-  }
-
-  .brandTextShort {
-    display: inline;
-  }
-}

@@ -40,7 +40,7 @@ function AppShell() {
       </main>
 
       <footer className="w-full px-6 pb-4 text-center text-[11px] opacity-60">
-        SEANBOOST &middot; seanboost.online
+        SEAN BOOST &middot; seanboost.online
       </footer>
     </div>
   );

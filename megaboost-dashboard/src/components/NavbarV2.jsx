@@ -156,8 +156,7 @@ export default function NavbarV2() {
         <div className="navLeft">
           <Link to="/" className="brandWrap" onClick={closeMobileMenu}>
             <PulseIcon />
-            <span className="brandText brandTextFull">SEANBOOST</span>
-            <span className="brandText brandTextShort">MB1</span>
+            <span className="brandText">SEAN BOOST</span>
           </Link>
 
           <nav className="navDesktop text-sm font-medium items-center">
