@@ -1,8 +1,10 @@
 import { useCallback, useState } from "react";
 import { LoaderCircle, Shield } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 import api from "../lib/api";
 
 export default function VerificationModal({ account, onSuccess, onClose }) {
+  const { isAdmin } = useAuth();
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -99,7 +101,7 @@ export default function VerificationModal({ account, onSuccess, onClose }) {
               {errorMeta?.htmlPath ? (
                 <div className="text-xs opacity-85">Diagnostics HTML: {errorMeta.htmlPath}</div>
               ) : null}
-              {errorMeta?.screenshotUrl ? (
+              {isAdmin && errorMeta?.screenshotUrl ? (
                 <a
                   href={errorMeta.screenshotUrl}
                   target="_blank"
@@ -109,7 +111,7 @@ export default function VerificationModal({ account, onSuccess, onClose }) {
                   View diagnostics screenshot
                 </a>
               ) : null}
-              {errorMeta?.htmlUrl ? (
+              {isAdmin && errorMeta?.htmlUrl ? (
                 <a
                   href={errorMeta.htmlUrl}
                   target="_blank"

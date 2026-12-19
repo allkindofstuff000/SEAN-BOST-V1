@@ -12,6 +12,7 @@ const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const healthRoutes = require("./routes/health");
 const internalEventIngestRoutes = require("./internal/eventIngest");
+const { requireAdmin } = require("./middleware/requireAdmin");
 const { requireAuth } = require("./middleware/requireAuth");
 
 const app = express();
@@ -133,7 +134,19 @@ const frontendDistCandidates = [
   path.join(__dirname, "..", "..", "megaboost-dashboard", "dist"),
 ];
 const logsDir = path.join(__dirname, "..", "logs");
-app.use("/logs", express.static(logsDir));
+// Engine diagnostics: screenshots, HTML and JSON of customer accounts. Admin only,
+// because file names carry just the account email, which is not unique per user,
+// so they cannot prove who owns a file.
+app.use(
+  "/logs",
+  requireAuth,
+  requireAdmin,
+  express.static(logsDir, {
+    cacheControl: false,
+    setHeaders: (res) => res.setHeader("Cache-Control", "private, no-store")
+  }),
+  (_req, res) => res.status(404).json({ success: false, message: "File not found" })
+);
 
 const frontendDistPath = frontendDistCandidates.find((distPath) =>
   fs.existsSync(path.join(distPath, "index.html"))
